@@ -1,0 +1,647 @@
+/* ========================================================
+   Portail employé Pont Noir — design mobile-first
+   Couleurs : crème + or (rappel branding) + grands boutons.
+   ======================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --fond:            #FAF7F2;
+  --fond-carte:     #FFFFFF;
+  --texte:          #1F1B16;
+  --texte-pale:     #6B6157;
+  --or:             #C9A961;
+  --or-fonce:       #A88842;
+  --vert:           #2F8F4F;
+  --vert-fonce:     #246E3B;
+  --rouge:          #C0392B;
+  --rouge-fonce:    #962D21;
+  --bleu:           #2980B9;
+  --bleu-fonce:     #1F6391;
+  --bordure:        #E5DFD5;
+  --ombre:          0 2px 12px rgba(0,0,0,.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ──────── Bandeau ──────── */
+.bandeau {
+  background: #1F1B16;
+  color: var(--or);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bandeau h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.bandeau-droite {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.user-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.user-bar #user-name { color: var(--fond-carte); font-weight: 500; }
+
+/* ──────── Bloc bienvenue + Login carte ──────── */
+.welcome-bloc {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.welcome-bloc h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.login-carte {
+  background: var(--fond-carte);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--ombre);
+}
+
+/* Lien-bouton inline */
+.lien {
+  background: none;
+  border: none;
+  color: var(--or-fonce);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+.lien:hover { color: var(--or); }
+
+/* ──────── Bloc info "dernier quart" ──────── */
+.info-bloc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fdf6e3;
+  border-left: 4px solid var(--or);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+.info-bloc-icone {
+  font-size: 28px;
+}
+.info-bloc-label {
+  font-size: 12px;
+  color: var(--texte-pale);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.info-bloc-valeur {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.btn-mini {
+  background: transparent;
+  color: var(--or);
+  border: 1px solid var(--or);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-mini:hover { background: var(--or); color: #1F1B16; }
+
+/* ──────── Layout principal ──────── */
+main {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.vue {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.vue.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--texte-pale);
+}
+.instruction {
+  font-size: 16px;
+  color: var(--texte-pale);
+  margin-bottom: 24px;
+}
+
+/* ──────── Inputs ──────── */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte);
+  margin: 16px 0 6px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 18px;
+  border: 1.5px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--fond-carte);
+  color: var(--texte);
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 3px rgba(201,169,97,.2);
+}
+input[type="tel"], input[type="time"], input[type="date"] {
+  font-feature-settings: 'tnum';
+  letter-spacing: 2px;
+}
+input[type="tel"]#input-pin {
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 12px;
+}
+
+/* ──────── Boutons ──────── */
+.btn-grand {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: transform .1s, box-shadow .1s, background .15s;
+}
+.btn-grand:active { transform: translateY(1px); }
+.btn-primaire { background: var(--or); color: #1F1B16; }
+.btn-primaire:hover { background: var(--or-fonce); color: var(--fond-carte); }
+.btn-danger { background: var(--rouge); color: #fff; box-shadow: 0 2px 8px rgba(192,57,43,.3); }
+.btn-danger:hover { background: var(--rouge-fonce); }
+.btn-pause { background: #F4C842; color: #1F1B16; box-shadow: 0 2px 8px rgba(244,200,66,.35); }
+.btn-pause:hover { background: #D4A82E; }
+.btn-vert  { background: var(--vert); color: #fff; box-shadow: 0 2px 8px rgba(47,143,79,.3); }
+.btn-vert:hover { background: var(--vert-fonce); }
+.btn-secondaire {
+  background: transparent;
+  color: var(--texte-pale);
+  border: 1.5px solid var(--bordure);
+}
+.btn-secondaire:hover { background: var(--bordure); color: var(--texte); }
+
+/* ──────── Cartes (boutons mode timer / manuel) ──────── */
+.cartes {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.carte {
+  display: block;
+  width: 100%;
+  background: var(--fond-carte);
+  border: none;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+  transition: transform .1s, box-shadow .15s;
+}
+.carte:active { transform: translateY(1px); }
+.carte:hover { box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.carte.verte { border-top: 6px solid var(--vert); }
+.carte.bleue { border-top: 6px solid var(--bleu); }
+.carte-emoji { font-size: 48px; margin-bottom: 8px; }
+.carte-titre { font-size: 20px; font-weight: 700; color: var(--texte); margin-bottom: 4px; }
+.carte-sous { font-size: 14px; color: var(--texte-pale); }
+
+/* ──────── Timer affichage ──────── */
+.timer {
+  font-size: 64px;
+  font-weight: 700;
+  text-align: center;
+  font-feature-settings: 'tnum';
+  letter-spacing: 4px;
+  margin: 32px 0;
+  color: var(--vert);
+}
+
+/* ──────── Section semaine ──────── */
+.bloc-semaine {
+  background: var(--fond-carte);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--ombre);
+}
+.loader { color: var(--texte-pale); text-align: center; padding: 8px; }
+
+.semaine-total {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--or-fonce);
+  text-align: center;
+  margin: 8px 0;
+}
+.semaine-detail {
+  font-size: 14px;
+  color: var(--texte-pale);
+}
+.semaine-entree {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+.semaine-entree:last-child { border-bottom: none; }
+
+/* ──────── Saisie manuelle ──────── */
+.ligne-double {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.info {
+  background: #fff8e7;
+  border-left: 3px solid var(--or);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 16px;
+  color: var(--texte);
+  font-weight: 500;
+}
+.info.vide { display: none; }
+
+/* ──────── Optionnel (commentaire/photo) ──────── */
+.optionnel {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 24px;
+  cursor: pointer;
+}
+.optionnel summary {
+  font-weight: 500;
+  color: var(--texte-pale);
+  outline: none;
+}
+#apercu-photo img,
+#apercu-photo-manuel img {
+  max-width: 100%;
+  margin-top: 8px;
+  border-radius: 8px;
+  box-shadow: var(--ombre);
+}
+
+/* ──────── Confirmation ──────── */
+.confirmation {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--fond-carte);
+  border-radius: 16px;
+  box-shadow: var(--ombre);
+}
+.confirmation-emoji { font-size: 80px; margin-bottom: 16px; }
+#confirmation-detail {
+  font-size: 18px;
+  color: var(--texte-pale);
+  margin-top: 12px;
+}
+.info-petit {
+  text-align: center;
+  margin: 20px 0 12px;
+  color: var(--texte-pale);
+  font-size: 14px;
+}
+
+/* ──────── Erreurs ──────── */
+.erreur {
+  background: #fdeded;
+  color: var(--rouge-fonce);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  border-left: 3px solid var(--rouge);
+  font-size: 14px;
+}
+.hidden { display: none !important; }
+
+/* ──────── Footer ──────── */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--texte-pale);
+  font-size: 12px;
+}
+
+/* ──────── Tablet / Desktop ──────── */
+@media (min-width: 600px) {
+  .cartes { grid-template-columns: 1fr 1fr; }
+}
+
+/* ════════════════════════════════════════════════
+   VUE GÉRANT — Dashboard
+   ════════════════════════════════════════════════ */
+.vue-large {
+  max-width: 1100px;
+}
+main:has(.vue-large.active) {
+  max-width: 1100px;
+}
+
+.gerant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.gerant-fraicheur {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+#indicateur-fraicheur {
+  color: var(--texte-pale);
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+}
+#indicateur-fraicheur.frais { color: var(--vert-fonce); border-color: var(--vert); }
+#indicateur-fraicheur.tiede { color: #b07d2c; border-color: #d4a85a; }
+#indicateur-fraicheur.vieux { color: var(--rouge-fonce); border-color: var(--rouge); }
+
+/* ──────── Sélecteur de semaine ──────── */
+.selecteur-semaine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--fond-carte);
+  border: 1.5px solid var(--or);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--ombre);
+}
+.selecteur-semaine label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--texte-pale);
+  font-weight: 500;
+}
+.semaine-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+.semaine-info input[type="date"] {
+  padding: 8px 12px;
+  font-size: 14px;
+  width: auto;
+  max-width: 200px;
+}
+.semaine-libelle {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--or-fonce);
+}
+.btn-nav {
+  background: var(--or);
+  color: #1F1B16;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn-nav:hover { background: var(--or-fonce); color: var(--fond-carte); }
+.btn-nav:active { transform: translateY(1px); }
+
+/* ──────── Onglets ──────── */
+.onglets {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--bordure);
+  overflow-x: auto;
+}
+.onglet {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte-pale);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.onglet:hover { color: var(--texte); }
+.onglet.actif {
+  color: var(--or-fonce);
+  border-bottom-color: var(--or);
+  font-weight: 600;
+}
+.badge {
+  display: inline-block;
+  background: var(--vert);
+  color: white;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 4px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.panneau { display: none; }
+.panneau.actif { display: block; animation: fadeIn 0.2s ease; }
+
+/* ──────── Cartes employé en service ──────── */
+.carte-actif {
+  background: var(--fond-carte);
+  border-left: 4px solid var(--vert);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: var(--ombre);
+}
+.carte-actif .nom { font-weight: 600; font-size: 16px; }
+.carte-actif .info-quart { color: var(--texte-pale); font-size: 13px; }
+.carte-actif .duree { font-weight: 700; color: var(--vert); font-size: 18px; font-feature-settings: 'tnum'; }
+
+.aucun-actif {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--texte-pale);
+  background: var(--fond-carte);
+  border-radius: 8px;
+  border: 1px dashed var(--bordure);
+}
+
+/* ──────── Tableaux ──────── */
+.tableau-admin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--fond-carte);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--ombre);
+}
+.tableau-admin th {
+  background: #f3efe6;
+  padding: 10px 8px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--bordure);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--texte-pale);
+}
+.tableau-admin td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--bordure);
+}
+.tableau-admin tr:last-child td { border-bottom: none; }
+.tableau-admin tr:hover td { background: #fdfbf7; }
+.tableau-admin .num { text-align: right; font-feature-settings: 'tnum'; }
+.tableau-admin .total {
+  font-weight: 700;
+  background: #fdf6e3;
+  color: var(--or-fonce);
+}
+.tableau-admin .vide { color: #ccc; }
+
+.tableau-admin .btn-edit, .tableau-admin .btn-supprimer {
+  background: transparent;
+  border: 1px solid var(--bordure);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.tableau-admin .btn-edit:hover { background: var(--bordure); }
+.tableau-admin .btn-supprimer { color: var(--rouge-fonce); border-color: var(--rouge); }
+.tableau-admin .btn-supprimer:hover { background: var(--rouge); color: white; }
+
+.tableau-admin .source-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--bordure);
+  color: var(--texte-pale);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tableau-admin .source-tag.timer  { background: #d4f0db; color: var(--vert-fonce); }
+.tableau-admin .source-tag.manual { background: #d6e9f3; color: var(--bleu-fonce); }
+.tableau-admin .source-tag.admin  { background: #fdf6e3; color: var(--or-fonce); }
+
+/* ──────── Modale d'édition ──────── */
+.modale {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.modale.hidden { display: none; }
+.modale-contenu {
+  background: var(--fond-carte);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 12px 48px rgba(0,0,0,.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modale-contenu h3 { margin-bottom: 16px; }
+.modale-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.modale-actions button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.modale-actions .btn-secondaire { background: transparent; color: var(--texte-pale); border: 1.5px solid var(--bordure); }
+.modale-actions .btn-danger { background: var(--rouge); color: white; }
+.modale-actions .btn-primaire { background: var(--or); color: #1F1B16; }
+
+.info-succes {
+  background: #e8f5e9;
+  color: var(--vert-fonce);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 12px;
+  border-left: 3px solid var(--vert);
+}

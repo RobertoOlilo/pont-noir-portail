@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Portail employé du Casse-Croûte du Pont Noir">
+  <title>Pont Noir — Portail employé</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ──────── BANDEAU ──────── -->
+<header class="bandeau">
+  <h1>Casse-Croûte du Pont Noir</h1>
+  <div class="bandeau-droite">
+    <button id="btn-aide" class="btn-mini" title="Comment ça marche ?">❓</button>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-name"></span>
+      <button id="btn-logout" class="btn-mini">Déconnexion</button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ───────────────────────────────────────────
+       VUE 1 — LOGIN (dropdown + PIN)
+       ─────────────────────────────────────────── -->
+  <section id="vue-login" class="vue active">
+    <div class="welcome-bloc">
+      <h2>Salut ! Bienvenue dans ton espace employé 👋</h2>
+      <p class="instruction">Pointe tes heures, ajoute des commentaires, vois ta semaine — tout en quelques secondes.</p>
+    </div>
+
+    <div class="login-carte">
+      <label for="select-employe">Ton nom</label>
+      <select id="select-employe" autocomplete="off">
+        <option value="">— Charge la liste… —</option>
+      </select>
+
+      <label for="input-pin">Ton NIP (4 chiffres)</label>
+      <input id="input-pin"
+             type="tel"
+             inputmode="numeric"
+             pattern="[0-9]*"
+             maxlength="4"
+             autocomplete="off"
+             placeholder="••••">
+
+      <button id="btn-login" class="btn-grand btn-primaire">Se connecter</button>
+      <p id="login-erreur" class="erreur hidden"></p>
+    </div>
+
+    <p class="info-petit" style="text-align:center;margin-top:20px">
+      Ton NIP a été remis par ton gérant. Tu l'as oublié ?
+      <button class="lien" onclick="alert('Demande à ton gérant de te le rappeler ou de le réinitialiser.')">Aide</button>
+    </p>
+  </section>
+
+  <!-- ───────────────────────────────────────────
+       VUE 2 — ACCUEIL EMPLOYÉ (pas en service)
+       ─────────────────────────────────────────── -->
+  <section id="vue-accueil" class="vue">
+    <h2 id="accueil-titre">Salut ! 👋</h2>
+    <p class="instruction" id="accueil-sous">Prêt à pointer ton prochain quart ?</p>
+
+    <div id="dernier-quart-bloc" class="info-bloc hidden">
+      <div class="info-bloc-icone">⏮</div>
+      <div class="info-bloc-texte">
+        <div class="info-bloc-label">Ton dernier quart</div>
+        <div id="dernier-quart-detail" class="info-bloc-valeur">—</div>
+      </div>
+    </div>
+
+    <div class="cartes">
+      <button id="btn-mode-timer" class="carte verte">
+        <div class="carte-emoji">⏱️</div>
+        <div class="carte-titre">Démarrer mon quart</div>
+        <div class="carte-sous">Le timer fait le travail pour toi</div>
+      </button>
+
+      <button id="btn-mode-manuel" class="carte bleue">
+        <div class="carte-emoji">✏️</div>
+        <div class="carte-titre">Saisir mes heures à la main</div>
+        <div class="carte-sous">Si tu as oublié de pointer</div>
+      </button>
+    </div>
+
+    <div class="bloc-semaine">
+      <h3>Mes heures cette semaine</h3>
+      <div id="mes-heures" class="loader">Chargement…</div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────────────────────
+       VUE 3 — TIMER EN COURS (en service)
+       ─────────────────────────────────────────── -->
+  <section id="vue-timer" class="vue">
+    <h2 id="timer-titre">En service ⏱️</h2>
+    <p class="instruction" id="timer-debut"></p>
+
+    <div id="timer-affichage" class="timer">00:00:00</div>
+
+    <details class="optionnel">
+      <summary>+ Ajouter un commentaire ou une photo</summary>
+      <label for="input-commentaire">Commentaire (optionnel)</label>
+      <textarea id="input-commentaire"
+                rows="3"
+                placeholder="Ex : remplissage cornichons, ménage frigo…"></textarea>
+
+      <label for="input-photo">Photo (optionnel)</label>
+      <input id="input-photo"
+             type="file"
+             accept="image/*"
+             capture="environment">
+      <div id="apercu-photo"></div>
+    </details>
+
+    <button id="btn-pause-timer" class="btn-grand btn-pause">
+      ⏸ Pause (dîner, etc.)
+    </button>
+    <button id="btn-stop-timer" class="btn-grand btn-danger">
+      🛑 Arrêter mon quart
+    </button>
+    <button id="btn-deconnexion-timer" class="btn-grand btn-vert" style="margin-top:8px">
+      👋 Me déconnecter (mon timer continue, je vais travailler)
+    </button>
+  </section>
+
+  <!-- ───────────────────────────────────────────
+       VUE 4 — SAISIE MANUELLE
+       ─────────────────────────────────────────── -->
+  <section id="vue-manuel" class="vue">
+    <h2>Saisie manuelle ✏️</h2>
+    <p class="instruction">Entre tes heures de début et de fin pour ce quart.</p>
+
+    <label for="input-date">Date du quart</label>
+    <input id="input-date" type="date">
+
+    <div class="ligne-double">
+      <div>
+        <label for="input-debut">Heure de DÉBUT</label>
+        <input id="input-debut" type="time" step="300">
+      </div>
+      <div>
+        <label for="input-fin">Heure de FIN</label>
+        <input id="input-fin" type="time" step="300">
+      </div>
+    </div>
+
+    <div id="duree-calcul" class="info"></div>
+
+    <details class="optionnel">
+      <summary>+ Commentaire ou photo</summary>
+      <label for="input-commentaire-manuel">Commentaire</label>
+      <textarea id="input-commentaire-manuel" rows="3"></textarea>
+      <label for="input-photo-manuel">Photo</label>
+      <input id="input-photo-manuel" type="file" accept="image/*" capture="environment">
+      <div id="apercu-photo-manuel"></div>
+    </details>
+
+    <button id="btn-soumettre-manuel" class="btn-grand btn-primaire">
+      ✅ Enregistrer mon quart
+    </button>
+    <button id="btn-retour-accueil" class="btn-grand btn-secondaire">
+      ← Annuler
+    </button>
+    <p id="manuel-erreur" class="erreur hidden"></p>
+  </section>
+
+  <!-- ───────────────────────────────────────────
+       VUE GÉRANT — Dashboard pour Edith / François
+       ─────────────────────────────────────────── -->
+  <section id="vue-gerant" class="vue vue-large">
+    <div class="gerant-header">
+      <h2 id="gerant-titre">Tableau de bord</h2>
+      <div class="gerant-fraicheur">
+        <span id="indicateur-fraicheur" class="frais">Mis à jour à l'instant</span>
+        <button id="btn-refresh" class="btn-mini">🔄 Rafraîchir</button>
+      </div>
+    </div>
+
+    <div class="selecteur-semaine">
+      <button id="btn-semaine-prec" class="btn-nav" title="Semaine précédente">◀</button>
+      <div class="semaine-info">
+        <label for="input-semaine-jour">Semaine du dim. au sam. contenant :</label>
+        <input id="input-semaine-jour" type="date">
+        <span id="semaine-libelle" class="semaine-libelle"></span>
+      </div>
+      <button id="btn-semaine-suiv" class="btn-nav" title="Semaine suivante">▶</button>
+      <button id="btn-semaine-now" class="btn-mini" title="Revenir à la semaine en cours">📅 Cette semaine</button>
+    </div>
+
+    <nav class="onglets">
+      <button class="onglet actif" data-onglet="actifs">🟢 En service <span id="badge-actifs" class="badge">0</span></button>
+      <button class="onglet" data-onglet="semaine">📊 Semaine</button>
+      <button class="onglet" data-onglet="punchs">📋 Tous les punchs</button>
+      <button class="onglet" data-onglet="saisir">✏️ Saisir pour un employé</button>
+      <button class="onglet" data-onglet="export">💾 Exporter</button>
+    </nav>
+
+    <!-- Onglet 1 : En service -->
+    <div id="panneau-actifs" class="panneau actif">
+      <div id="liste-actifs" class="loader">Chargement…</div>
+    </div>
+
+    <!-- Onglet 2 : Sommaire semaine -->
+    <div id="panneau-semaine" class="panneau">
+      <div id="tableau-semaine" class="loader">Chargement…</div>
+    </div>
+
+    <!-- Onglet 3 : Tous les punchs (édition / suppression) -->
+    <div id="panneau-punchs" class="panneau">
+      <div id="liste-punchs" class="loader">Chargement…</div>
+    </div>
+
+    <!-- Onglet 4 : Saisir pour un employé -->
+    <div id="panneau-saisir" class="panneau">
+      <p class="instruction">Saisis les heures pour un employé qui a marqué sur papier.</p>
+
+      <label for="select-target-employe">Employé</label>
+      <select id="select-target-employe">
+        <option value="">— Choisis un employé —</option>
+      </select>
+
+      <label for="input-target-date">Date du quart</label>
+      <input id="input-target-date" type="date">
+
+      <div class="ligne-double">
+        <div>
+          <label for="input-target-debut">Début</label>
+          <input id="input-target-debut" type="time" step="300">
+        </div>
+        <div>
+          <label for="input-target-fin">Fin</label>
+          <input id="input-target-fin" type="time" step="300">
+        </div>
+      </div>
+
+      <div id="duree-target-calcul" class="info vide"></div>
+
+      <label for="input-target-commentaire">Commentaire (optionnel)</label>
+      <textarea id="input-target-commentaire" rows="2" placeholder="Ex : feuille papier de la semaine"></textarea>
+
+      <button id="btn-target-soumettre" class="btn-grand btn-primaire">✅ Enregistrer pour cet employé</button>
+      <p id="target-erreur" class="erreur hidden"></p>
+      <p id="target-succes" class="info-succes hidden"></p>
+    </div>
+
+    <!-- Onglet 5 : Export -->
+    <div id="panneau-export" class="panneau">
+      <div class="info" id="export-semaine-libelle">
+        Semaine actuellement sélectionnée : <b><span id="export-semaine-texte">…</span></b>
+      </div>
+
+      <p class="info-petit">
+        ⚠️ Vérifie la <b>semaine sélectionnée en haut</b> avant d'exporter.
+        Toujours du <b>dimanche</b> au <b>samedi</b> — évite les doublons dans Sage.
+      </p>
+
+      <h3 style="margin-top:24px">📊 Sommaire pour la paie (recommandé)</h3>
+      <p class="info-petit">
+        Une ligne par employé avec son <b>total d'heures de la semaine</b>.
+        C'est ce que tu veux pour saisir / importer dans Sage.<br>
+        Format : <code>Employé, Semaine_Début, Semaine_Fin, Heures, Nb_Quarts</code>
+      </p>
+      <button id="btn-export-sommaire" class="btn-grand btn-primaire">
+        💾 Sommaire — 1 ligne par employé
+      </button>
+
+      <h3 style="margin-top:32px">📋 Détail des punchs (pour audit)</h3>
+      <p class="info-petit">
+        Une ligne par quart travaillé. Utile si tu veux vérifier les heures précises de début/fin
+        ou enquêter sur un cas particulier.<br>
+        Format : <code>Name, Date, Start, End, Hours, Source, Comment</code>
+      </p>
+      <button id="btn-export-detail" class="btn-grand btn-secondaire">
+        📋 Détail — 1 ligne par punch
+      </button>
+
+      <div id="export-resultat"></div>
+    </div>
+  </section>
+
+  <!-- Modale d'aide -->
+  <div id="modale-aide" class="modale hidden">
+    <div class="modale-contenu">
+      <h3 id="aide-titre">Comment ça marche ?</h3>
+      <div id="aide-corps"></div>
+      <div class="modale-actions">
+        <button id="btn-aide-fermer" class="btn-primaire">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale d'édition d'un punch -->
+  <div id="modale-edition" class="modale hidden">
+    <div class="modale-contenu">
+      <h3>Modifier ce punch</h3>
+      <div id="modale-edition-corps"></div>
+      <div class="modale-actions">
+        <button id="btn-modale-annuler" class="btn-secondaire">Annuler</button>
+        <button id="btn-modale-supprimer" class="btn-danger">🗑️ Supprimer</button>
+        <button id="btn-modale-sauver" class="btn-primaire">💾 Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────
+       VUE 5 — CONFIRMATION
+       ─────────────────────────────────────────── -->
+  <section id="vue-confirmation" class="vue">
+    <div class="confirmation">
+      <div class="confirmation-emoji">✅</div>
+      <h2 id="confirmation-titre">Enregistré !</h2>
+      <p id="confirmation-detail"></p>
+    </div>
+    <p class="info-petit">Tu seras déconnecté dans <span id="compte-rebours">5</span>s…</p>
+    <button id="btn-rester" class="btn-grand btn-secondaire">Rester connecté</button>
+  </section>
+
+</main>
+
+<footer>
+  <small>Pont Noir Paie • <span id="version-info">portail v1.0</span> • <span id="mode-info"></span></small>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
